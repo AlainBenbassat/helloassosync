@@ -232,16 +232,16 @@ class CRM_Helloassosync_BAO_HelloAsso {
         CRM_Helloassosync_BAO_Contact::createOrUpdateAddress($personId, $address, $city, $postalCode, $country);
         CRM_Helloassosync_BAO_Contact::updateBirthDate($personId, $birthDate);
         CRM_Helloassosync_BAO_Contact::createOrUpdatePhone($personId, $phoneNumber);
-      }
 
-      if ($personId == $payerContactId) {
-        // this is the payer, we will create the contribution later
-        $payerHasMembership = TRUE;
-      }
-      else {
-        // this is another person, we will create a soft credit for him/her
-        $softCredits[] = [$personId, $amount];
-        $this->processMailingSubscriptions($item, $personId);
+        if ($personId == $payerContactId) {
+          // this is the payer, we will create the contribution later
+          $payerHasMembership = TRUE;
+        }
+        else {
+          // this is another person, we will create a soft credit for him/her
+          $softCredits[] = [$personId, $amount];
+          $this->processMailingSubscriptions($item, $personId);
+        }
       }
     }
 
