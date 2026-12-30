@@ -190,7 +190,7 @@ class CRM_Helloassosync_BAO_HelloAsso {
     $payerContactId = $orgId ?? $personId;
     $softCredits = [];
     $contributionId = NULL;
-    
+
     // we will decide later if the payer will have a membership
     $payerHasMembership = FALSE;
 
@@ -228,9 +228,11 @@ class CRM_Helloassosync_BAO_HelloAsso {
 
       // process the contact details
       [$ignore1, $personId, $ignore2] = CRM_Helloassosync_BAO_Contact::findOrCreate(NULL, $firstName, $lastName, $email);
-      CRM_Helloassosync_BAO_Contact::createOrUpdateAddress($personId, $address, $city, $postalCode, $country);
-      CRM_Helloassosync_BAO_Contact::updateBirthDate($personId, $birthDate);
-      CRM_Helloassosync_BAO_Contact::createOrUpdatePhone($personId, $phoneNumber);
+      if ($personId) {
+        CRM_Helloassosync_BAO_Contact::createOrUpdateAddress($personId, $address, $city, $postalCode, $country);
+        CRM_Helloassosync_BAO_Contact::updateBirthDate($personId, $birthDate);
+        CRM_Helloassosync_BAO_Contact::createOrUpdatePhone($personId, $phoneNumber);
+      }
 
       if ($personId == $payerContactId) {
         // this is the payer, we will create the contribution later
